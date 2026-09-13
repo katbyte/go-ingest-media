@@ -1,12 +1,7 @@
 //go:build appengine
-// +build appengine
 
 package logrus
 
-import (
-	"io"
-)
-
-func checkIfTerminal(w io.Writer) bool {
+func checkIfTerminal(_ any) bool {
 	return true
 }

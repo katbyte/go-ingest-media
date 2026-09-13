@@ -126,8 +126,6 @@ var folderRenames = map[LibraryType][]FolderMapping{
 		{Type: MappingTypeMoveYearRegex, FindRegex: regexp.MustCompile("^Broken Blade")},
 		{Type: MappingTypeMoveYearRegex, FindRegex: regexp.MustCompile("^Mobile Suit Gundam")},
 
-
-
 		// Exact renames for franchises where the series title isn't at the start
 		{Type: MappingTypeReplace, FindStr: strPtr("Beneath the Planet of the Apes (1970)"), ReplaceStr: strPtr("Planet of the Apes (1970) - Beneath the Planet of the Apes")},
 		{Type: MappingTypeReplace, FindStr: strPtr("Escape from the Planet of the Apes (1971)"), ReplaceStr: strPtr("Planet of the Apes (1971) - Escape from the Planet of the Apes")},
@@ -147,7 +145,7 @@ var folderRenames = map[LibraryType][]FolderMapping{
 		{Type: MappingTypeReplace, FindStr: strPtr("Terminator 3 - Rise of the Machines (2003)"), ReplaceStr: strPtr("Terminator (2003) 3 - The Rise of the Machines")},
 		{Type: MappingTypeReplace, FindStr: strPtr("Terminator Salvation (2009)"), ReplaceStr: strPtr("Terminator (2009) - Salvation")},
 		{Type: MappingTypeReplace, FindStr: strPtr("The Transporter (2002)"), ReplaceStr: strPtr("Transporter (2002)")},
-		{Type: MappingTypeReplace, FindStr: strPtr("The Transporter Refueled (2015)"), ReplaceStr: strPtr("Transporter (2015) Refueled")},
+		{Type: MappingTypeReplace, FindStr: strPtr("The Transporter Refueled (2015)"), ReplaceStr: strPtr("Transporter (2015) Refueled")}, //nolint:misspell // film title
 		{Type: MappingTypeReplace, FindStr: strPtr("Twilight (2008)"), ReplaceStr: strPtr("The Twilight Saga (2008) - Twilight")},
 		{Type: MappingTypeReplace, FindStr: strPtr("The X Files (1998)"), ReplaceStr: strPtr("The X-Files (1998)")},
 		{Type: MappingTypeReplace, FindStr: strPtr("The X Files - I Want to Believe (2008)"), ReplaceStr: strPtr("The X-Files (2008) - I Want to Believe")},

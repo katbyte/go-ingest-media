@@ -1,6 +1,4 @@
-//go:build (linux || aix || zos) && !js
-// +build linux aix zos
-// +build !js
+//go:build (linux || aix || zos) && !tinygo
 
 package logrus
 

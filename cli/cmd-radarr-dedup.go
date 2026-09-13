@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -46,7 +47,7 @@ type unmappedEntry struct {
 // DedupRadarr connects to Radarr and identifies folders on disk that are duplicates of existing movies
 func DedupRadarr(radarrUrl, apiKey, basePath string, pathMaps []string) error {
 	if radarrUrl == "" || apiKey == "" {
-		return fmt.Errorf("radarr url and api key are required (--radarr-url / --radarr-api-key or RADARR_URL / RADARR_API_KEY)")
+		return errors.New("radarr url and api key are required (--radarr-url / --radarr-api-key or RADARR_URL / RADARR_API_KEY)")
 	}
 
 	// Parse path maps - supports both repeated flags and comma-separated
@@ -164,7 +165,7 @@ func DedupRadarr(radarrUrl, apiKey, basePath string, pathMaps []string) error {
 						matched = m
 						break
 					}
-					if year != "" && m.Year > 0 && fmt.Sprintf("%d", m.Year) == year && strings.EqualFold(strings.TrimSpace(title), strings.TrimSpace(m.Title)) {
+					if year != "" && m.Year > 0 && strconv.Itoa(m.Year) == year && strings.EqualFold(strings.TrimSpace(title), strings.TrimSpace(m.Title)) {
 						matched = m
 						break
 					}
@@ -202,11 +203,9 @@ func DedupRadarr(radarrUrl, apiKey, basePath string, pathMaps []string) error {
 					mu.Unlock()
 
 					c.Printf("  <darkGray>[%d/%d]</> <yellow>found:</> %s\n", cur, len(allUnmapped), uf.name)
-				} else {
+				} else if cur%50 == 0 || cur == len(allUnmapped) {
 					// Print progress for non-matches periodically
-					if cur%50 == 0 || cur == len(allUnmapped) {
-						c.Printf("  <darkGray>[%d/%d] scanning...</>\n", cur, len(allUnmapped))
-					}
+					c.Printf("  <darkGray>[%d/%d] scanning...</>\n", cur, len(allUnmapped))
 				}
 			}
 		}()

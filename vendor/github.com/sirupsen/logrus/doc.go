@@ -6,15 +6,15 @@ The simplest way to use Logrus is simply the package-level exported logger:
 	package main
 
 	import (
-	  log "github.com/sirupsen/logrus"
+		log "github.com/sirupsen/logrus"
 	)
 
 	func main() {
-	  log.WithFields(log.Fields{
-	    "animal": "walrus",
-	    "number": 1,
-	    "size":   10,
-	  }).Info("A walrus appears")
+		log.WithFields(log.Fields{
+			"animal": "walrus",
+			"number": 1,
+			"size":   10,
+		}).Info("A walrus appears")
 	}
 
 Output:

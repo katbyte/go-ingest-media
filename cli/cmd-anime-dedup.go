@@ -26,6 +26,9 @@ func FindAndCombineAnime(animeLib, stdLib *content.Library, libType content.Libr
 		s1, err = animeLib.Series(func(folder string, err error) {
 			c.Printf("  %s --> <red>ERROR:</>: %s\n", path.Base(folder), err)
 		})
+		if err != nil {
+			return err
+		}
 		for _, s := range s1 {
 			animeItems = append(animeItems, s.Content)
 		}
@@ -40,6 +43,9 @@ func FindAndCombineAnime(animeLib, stdLib *content.Library, libType content.Libr
 		m1, err = animeLib.Movies(func(folder string, err error) {
 			c.Printf("  %s --> <red>ERROR:</>: %s\n", path.Base(folder), err)
 		})
+		if err != nil {
+			return err
+		}
 		for _, m := range m1 {
 			animeItems = append(animeItems, m.Content)
 		}
@@ -55,10 +61,10 @@ func FindAndCombineAnime(animeLib, stdLib *content.Library, libType content.Libr
 		return err
 	}
 
-	// Build map for standard items by their normalized folder name
+	// Build map for standard items by their normalised folder name
 	stdMap := make(map[string]content.Content)
 	for _, item := range stdItems {
-		// Use DestPathInWithRename to get the normalized target name it would have
+		// Use DestPathInWithRename to get the normalised target name it would have
 		normPath, _ := item.DestPathInWithRename(stdLib, libType)
 		normFolder := path.Base(normPath)
 		stdMap[strings.ToLower(normFolder)] = item

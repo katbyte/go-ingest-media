@@ -15,7 +15,7 @@ import (
 )
 
 // printSeriesPaths prints source --> dest series paths with color formatting:
-// shared path parts in gray, differing parts in white, and folder names colored
+// shared path parts in gray, differing parts in white, and folder names coloured
 func printSeriesPaths(srcPath, destPath, srcColor, destColor string) {
 	srcParts := strings.Split(srcPath, "/")
 	destParts := strings.Split(destPath, "/")
@@ -37,7 +37,7 @@ func printSeriesPaths(srcPath, destPath, srcColor, destColor string) {
 	srcFolder := path.Base(srcPath)
 	destFolder := path.Base(destPath)
 
-	// Remove folder from diff for separate coloring
+	// Remove folder from diff for separate colouring
 	srcDiffNoFolder := strings.TrimSuffix(srcDiff, srcFolder)
 	destDiffNoFolder := strings.TrimSuffix(destDiff, destFolder)
 
@@ -247,8 +247,8 @@ func processSeriesEpisodes(docu, tv *content.Series) bool {
 			// Different - show comparison and ask
 			c.Printf("      S%02dE%02d: <yellow>different</>\n", seasonNum, epNum)
 
-			headers := []string{}
-			videos := []content.VideoFile{}
+			headers := make([]string, 0, len(docuEp.Videos)+len(tvEp.Videos))
+			videos := make([]content.VideoFile, 0, len(docuEp.Videos)+len(tvEp.Videos))
 
 			for i := range docuEp.Videos {
 				headers = append(headers, fmt.Sprintf("Docu %d", i+1))

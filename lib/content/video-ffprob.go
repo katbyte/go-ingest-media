@@ -74,7 +74,7 @@ type FFProbeStream struct {
 
 // GetVideoInfo runs ffprobe on the specified video file and returns its information.
 func FFProbe(pathToVideo string) (*FFProbeOutput, error) {
-	cmd := exec.Command("ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", pathToVideo)
+	cmd := exec.Command("ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", pathToVideo) //nolint:gosec // G204: ffprobe on a library file is the purpose of this function; the path is an argument, not shell
 
 	var out bytes.Buffer
 	var stderr bytes.Buffer

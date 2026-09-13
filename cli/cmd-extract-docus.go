@@ -35,7 +35,7 @@ func queryAI(name string, isSeries bool) (string, error) {
 		kind = "series"
 	}
 
-	prompt := fmt.Sprintf("Why is the %s '%s' classified as a documentary? Why might it not be considered one? Please answer each question on its own line with a blank inbetween in 1-2 sentences, then on the 3rd line make your own judgement call.", kind, name)
+	prompt := fmt.Sprintf("Why is the %s '%s' classified as a documentary? Why might it not be considered one? Please answer each question on its own line with a blank line between in 1-2 sentences, then on the 3rd line make your own judgement call.", kind, name)
 
 	cmd := exec.Command("agy", "-p", prompt) //nolint:gosec
 	output, err := cmd.CombinedOutput()

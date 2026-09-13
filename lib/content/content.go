@@ -40,7 +40,6 @@ func ContentFor(lib *Library, folder string) (*Content, error) {
 		}
 
 		f = trimmed
-		folder = newPath
 	}
 
 	c := Content{

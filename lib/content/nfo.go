@@ -23,7 +23,7 @@ type NfoFile struct {
 
 // ReadNfo reads and parses an NFO XML file
 func ReadNfo(filePath string) (*NfoFile, error) {
-	data, err := os.ReadFile(filePath)
+	data, err := os.ReadFile(filePath) //nolint:gosec // G304: the path is an nfo inside the scanned library; reading it is the point
 	if err != nil {
 		return nil, fmt.Errorf("error reading nfo file: %w", err)
 	}
@@ -85,7 +85,7 @@ func (n *NfoFile) TmdbURL(isSeries bool) string {
 // RemoveDocumentaryGenre removes documentary genre tags from an NFO file on disk
 // by filtering out matching <genre> lines, preserving all other content
 func RemoveDocumentaryGenre(filePath string) error {
-	data, err := os.ReadFile(filePath)
+	data, err := os.ReadFile(filePath) //nolint:gosec // G304: the path is an nfo inside the scanned library; rewriting it is the point
 	if err != nil {
 		return fmt.Errorf("error reading nfo file: %w", err)
 	}
@@ -102,5 +102,5 @@ func RemoveDocumentaryGenre(filePath string) error {
 		filtered = append(filtered, line)
 	}
 
-	return os.WriteFile(filePath, []byte(strings.Join(filtered, "\n")), 0o644)
+	return os.WriteFile(filePath, []byte(strings.Join(filtered, "\n")), 0o644) //nolint:gosec // G306: nfo files are read by the media server, so they stay world-readable
 }

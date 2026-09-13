@@ -25,8 +25,8 @@ type FolderInfo struct {
 	Trailers  []string    // files in Trailers subfolder
 	Subs      []string    // .srt/.ass/.sub files
 	HasNFO    bool
-	NfoTitle  string      // title from NFO file
-	NfoYear   string      // year from NFO file
+	NfoTitle  string // title from NFO file
+	NfoYear   string // year from NFO file
 	TotalSize int64
 }
 
@@ -186,13 +186,14 @@ func RenderFolderComparison(indent int, infoA, infoB FolderInfo, labelA, labelB 
 	}
 	// Highlight newer
 	if infoA.Exists && infoB.Exists {
-		if infoA.ModTime.After(infoB.ModTime) {
+		switch {
+		case infoA.ModTime.After(infoB.ModTime):
 			modA = c.Sprintf("<lightGreen>%s</>", modA)
 			modB = c.Sprintf("<lightRed>%s</>", modB)
-		} else if infoB.ModTime.After(infoA.ModTime) {
+		case infoB.ModTime.After(infoA.ModTime):
 			modA = c.Sprintf("<lightRed>%s</>", modA)
 			modB = c.Sprintf("<lightGreen>%s</>", modB)
-		} else {
+		default:
 			modA = c.Sprintf("<green>%s</>", modA)
 			modB = c.Sprintf("<green>%s</>", modB)
 		}
@@ -211,13 +212,14 @@ func RenderFolderComparison(indent int, infoA, infoB FolderInfo, labelA, labelB 
 	// Total size
 	sizeA := formatSize(infoA.TotalSize)
 	sizeB := formatSize(infoB.TotalSize)
-	if infoA.TotalSize > infoB.TotalSize {
+	switch {
+	case infoA.TotalSize > infoB.TotalSize:
 		sizeA = c.Sprintf("<lightGreen>%s</>", sizeA)
 		sizeB = c.Sprintf("<lightRed>%s</>", sizeB)
-	} else if infoB.TotalSize > infoA.TotalSize {
+	case infoB.TotalSize > infoA.TotalSize:
 		sizeA = c.Sprintf("<lightRed>%s</>", sizeA)
 		sizeB = c.Sprintf("<lightGreen>%s</>", sizeB)
-	} else {
+	default:
 		sizeA = c.Sprintf("<green>%s</>", sizeA)
 		sizeB = c.Sprintf("<green>%s</>", sizeB)
 	}

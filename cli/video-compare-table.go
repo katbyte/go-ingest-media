@@ -108,8 +108,9 @@ func RenderVideoComparisonTable(indent int, headers []string, videos []content.V
 		same = false
 	}
 
-	headerRow := table.Row{"", headers[0]}
-	for _, h := range headers[1:] {
+	headerRow := make(table.Row, 0, 1+len(headers))
+	headerRow = append(headerRow, "")
+	for _, h := range headers {
 		headerRow = append(headerRow, h)
 	}
 
@@ -220,7 +221,8 @@ func RenderVideoComparisonTable(indent int, headers []string, videos []content.V
 			return c.Sprintf("<lightRed>%s</>", s)
 		}
 
-		r := table.Row{c.Sprintf("<darkGray>%s</>", row.Name)}
+		r := make(table.Row, 0, 1+len(videos))
+		r = append(r, c.Sprintf("<darkGray>%s</>", row.Name))
 		for i, v := range videos {
 			r = append(r, colourize(v, i))
 		}
@@ -303,7 +305,8 @@ func RenderVideoComparisonTable(indent int, headers []string, videos []content.V
 			return c.Sprintf("<lightRed>%s</>", s)
 		}
 
-		r := table.Row{c.Sprintf("<darkGray>Audio %d</>", i+1)}
+		r := make(table.Row, 0, 1+len(streams))
+		r = append(r, c.Sprintf("<darkGray>Audio %d</>", i+1))
 		for j, stream := range streams {
 			r = append(r, colourize(stream, j, i, videos[j]))
 		}
@@ -355,7 +358,8 @@ func RenderVideoComparisonTable(indent int, headers []string, videos []content.V
 			return c.Sprintf("<magenta>%s</>", s)
 		}
 
-		r := table.Row{c.Sprintf("<darkGray>Subtitle %d</>", i+1)}
+		r := make(table.Row, 0, 1+len(streams))
+		r = append(r, c.Sprintf("<darkGray>Subtitle %d</>", i+1))
 		for j, stream := range streams {
 			r = append(r, colourize(stream, i, j))
 		}
