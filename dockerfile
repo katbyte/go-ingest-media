@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.18-alpine
+FROM golang:1.27.5-alpine
 
 RUN apk update && apk upgrade && apk add --update alpine-sdk && \
     apk add --update --no-cache bash git openssh make cmake dcron libcap github-cli
