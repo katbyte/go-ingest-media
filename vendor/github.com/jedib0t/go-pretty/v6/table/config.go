@@ -25,8 +25,8 @@ type ColumnConfig struct {
 	// AutoMerge merges cells with similar values and prevents separators from
 	// being drawn. Caveats:
 	// * VAlign is applied on the individual cell and not on the merged cell
-	// * Does not work in CSV/HTML/Markdown render modes
 	// * Does not work well with horizontal auto-merge (RowConfig.AutoMerge)
+	// * Does not work in CSV/Markdown render modes
 	//
 	// Works best when:
 	// * Style().Options.SeparateRows == true
@@ -68,6 +68,12 @@ type ColumnConfig struct {
 	WidthMaxEnforcer WidthEnforcer
 	// WidthMin defines the minimum character length of the column
 	WidthMin int
+
+	// WrapHeaderFooter stops Header and Footer cells from widening the column.
+	// They word-wrap (text.WrapSoft) to the width the other rows need instead,
+	// and only their longest word counts towards the column width. Has no
+	// effect on horizontally merged cells or in CSV/HTML/Markdown/TSV modes.
+	WrapHeaderFooter bool
 }
 
 func (c ColumnConfig) getWidthMaxEnforcer() WidthEnforcer {
@@ -87,8 +93,8 @@ type RowConfig struct {
 	// being drawn. Caveats:
 	// * Align is overridden to text.AlignCenter on the merged cell (unless set
 	//   by AutoMergeAlign value below)
-	// * Does not work in CSV/HTML/Markdown render modes
 	// * Does not work well with vertical auto-merge (ColumnConfig.AutoMerge)
+	// * Does not work in CSV/Markdown render modes
 	AutoMerge bool
 
 	// Alignment to use on a merge (defaults to text.AlignCenter)

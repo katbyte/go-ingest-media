@@ -3,21 +3,21 @@ package table
 import (
 	"fmt"
 	"strings"
-	"unicode/utf8"
 )
 
 // RenderCSV renders the Table in CSV format. Example:
 //
 //	#,First Name,Last Name,Salary,
 //	1,Arya,Stark,3000,
-//	20,Jon,Snow,2000,"You know nothing\, Jon Snow!"
+//	20,Jon,Snow,2000,"You know nothing, Jon Snow!"
 //	300,Tyrion,Lannister,5000,
 //	,,Total,10000,
 func (t *Table) RenderCSV() string {
-	t.initForRender()
+	t.initForRender(renderModeCSV)
 
 	var out strings.Builder
 	if t.numColumns > 0 {
+		out.Grow(t.estimatedRenderLength())
 		if t.title != "" {
 			out.WriteString(t.title)
 		}
@@ -35,12 +35,29 @@ func (t *Table) RenderCSV() string {
 	return t.render(&out)
 }
 
-func (t *Table) csvFixCommas(str string) string {
-	return strings.Replace(str, ",", "\\,", -1)
+// csvEscapeDoubleQuotes escapes double-quotes inside a quoted field by
+// doubling them, as mandated by RFC 4180.
+func (t *Table) csvEscapeDoubleQuotes(str string) string {
+	return strings.ReplaceAll(str, "\"", "\"\"")
 }
 
-func (t *Table) csvFixDoubleQuotes(str string) string {
-	return strings.Replace(str, "\"", "\\\"", -1)
+// csvNeedsQuotes returns true if the field has to be enclosed in double-quotes
+// to be read back as-is. A lone empty field is quoted as CSV readers would
+// otherwise skip its record as a blank line.
+func (t *Table) csvNeedsQuotes(str string) bool {
+	return strings.ContainsAny(str, "\",\n") ||
+		(str == "" && t.numColumns == 1 && !t.autoIndex)
+}
+
+// csvProtectField neutralizes fields that spreadsheet applications would
+// interpret as formulas (=, +, -, @, tab or CR prefix) by prefixing them with
+// a single-quote.
+func (t *Table) csvProtectField(str string) string {
+	switch str[0] {
+	case '=', '+', '-', '@', '\t', '\r':
+		return "'" + str
+	}
+	return str
 }
 
 func (t *Table) csvRenderRow(out *strings.Builder, row rowStr, hint renderHint) {
@@ -49,28 +66,34 @@ func (t *Table) csvRenderRow(out *strings.Builder, row rowStr, hint renderHint) 
 		out.WriteRune('\n')
 	}
 
-	// generate the columns to render in CSV format and append to "out"
-	for colIdx, colStr := range row {
-		// auto-index column
-		if colIdx == 0 && t.autoIndex {
-			if hint.isRegularRow() {
-				out.WriteString(fmt.Sprint(hint.rowNumber))
-			}
-			out.WriteRune(',')
+	// auto-index column
+	if t.autoIndex {
+		if hint.isRegularRow() {
+			fmt.Fprint(out, hint.rowNumber)
 		}
+		out.WriteRune(',')
+	}
+
+	// generate the columns to render in CSV format and append to "out"; rows
+	// with fewer columns than the table are padded with empty fields
+	for colIdx := 0; colIdx < t.numColumns; colIdx++ {
 		if colIdx > 0 {
 			out.WriteRune(',')
 		}
-		if strings.ContainsAny(colStr, "\",\n") {
+		var colStr string
+		if colIdx < len(row) {
+			colStr = row[colIdx]
+		}
+		if t.style.CSV.FieldProtection && colStr != "" {
+			colStr = t.csvProtectField(colStr)
+		}
+		if t.csvNeedsQuotes(colStr) {
 			out.WriteRune('"')
-			out.WriteString(t.csvFixCommas(t.csvFixDoubleQuotes(colStr)))
+			out.WriteString(t.csvEscapeDoubleQuotes(colStr))
 			out.WriteRune('"')
-		} else if utf8.RuneCountInString(colStr) > 0 {
+		} else {
 			out.WriteString(colStr)
 		}
-	}
-	for colIdx := len(row); colIdx < t.numColumns; colIdx++ {
-		out.WriteRune(',')
 	}
 }
 
