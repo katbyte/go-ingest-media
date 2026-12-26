@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 
+	"github.com/katbyte/go-kt/internal/logenv"
 	"github.com/sirupsen/logrus"
 )
 
@@ -42,8 +43,14 @@ func NewWithOutput(w io.Writer) *logrus.Logger {
 }
 
 // SetLevelFromEnv sets Log's level from a variable such as "TCTEST_LOG": unset leaves DefaultLevel, a value that does not parse gives FallbackLevel
-// and logs the typo. Call it once, before any logging that matters.
+// and logs the typo. Call it once, before any logging that matters. It is for a tool with no settings: one that calls settings.Flags has the
+// variable read there, and calling both panics.
 func SetLevelFromEnv(envVar string) {
+	if settings := logenv.Settings.Load(); settings != nil {
+		panic(logenv.Both(envVar, *settings))
+	}
+	logenv.Clog.Store(&envVar)
+
 	applyLevel(Log, os.Getenv(envVar), envVar)
 }
 

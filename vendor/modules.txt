@@ -22,9 +22,10 @@ github.com/inconshreveable/mousetrap
 ## explicit; go 1.18
 github.com/jedib0t/go-pretty/v6/table
 github.com/jedib0t/go-pretty/v6/text
-# github.com/katbyte/go-kt v0.9.3
+# github.com/katbyte/go-kt v0.12.1
 ## explicit; go 1.27.0
 github.com/katbyte/go-kt/clog
+github.com/katbyte/go-kt/internal/logenv
 # github.com/mattn/go-runewidth v0.0.33
 ## explicit; go 1.23
 github.com/mattn/go-runewidth

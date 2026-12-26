@@ -19,8 +19,8 @@ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/jedib0t/go-pretty/v6 v6.9.6 h1:lH/WG6j3bdm72u2GMzE7DRuBcEdNbzCj+rzD20p043Q=
 github.com/jedib0t/go-pretty/v6 v6.9.6/go.mod h1:rDsMESQ3QyK0VMr1aeq/BErQLPk0tJ+ORkcjMMpnjeg=
-github.com/katbyte/go-kt v0.9.3 h1:dQ/xqbOoCLMExXrYobLeYQFYIk4ksRUFHUGnziHw8eM=
-github.com/katbyte/go-kt v0.9.3/go.mod h1:Q42NfKCxUDpcnHMFQYUNg1b5Sl0AJMor/xjgVCY8a5c=
+github.com/katbyte/go-kt v0.12.1 h1:fvTEhK12Lora/HjxafAxEWQW2CG5n/mLsa7wceWv1Lk=
+github.com/katbyte/go-kt v0.12.1/go.mod h1:CF4TWajcQRpl0yjwzO8/h491DEGcYhE3yGIfHWvRr94=
 github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
 github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
 github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=

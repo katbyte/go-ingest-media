@@ -6,7 +6,7 @@ require (
 	github.com/eiannone/keyboard v0.0.0-20220611211555-0d226195f203
 	github.com/gookit/color v1.6.3
 	github.com/jedib0t/go-pretty/v6 v6.9.6
-	github.com/katbyte/go-kt v0.9.3
+	github.com/katbyte/go-kt v0.12.1
 	github.com/mattn/go-sqlite3 v1.14.54
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
